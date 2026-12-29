@@ -80,6 +80,38 @@
 @media(prefers-reduced-motion:reduce){.hero{animation:none;background-size:cover}.smart-fab{animation:none}.product .foodart{transition:none}}
 
 
+
+/* Cinematic animated pickle photos — slow camera movement on every scroll scene */
+.journey-photo{
+  will-change:opacity,transform;
+  background-repeat:no-repeat;
+  transition:opacity .9s cubic-bezier(.22,.61,.36,1);
+}
+.journey-photo.active{
+  opacity:1;
+  animation:picklePhotoCinematic 9s cubic-bezier(.2,.65,.25,1) both;
+}
+@keyframes picklePhotoCinematic{
+  0%{transform:scale(1.02) translate3d(0,0,0);filter:saturate(.92) brightness(.82)}
+  45%{transform:scale(1.10) translate3d(-1.2%,.5%,0);filter:saturate(1.08) brightness(.96)}
+  100%{transform:scale(1.17) translate3d(-2%, -1%,0);filter:saturate(1.12) brightness(1)}
+}
+.journey-sticky:after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,#fff0 48%,#fff1 50%,#fff0 54%,transparent 70%);
+  background-size:220% 100%;animation:journeyLightSweep 11s ease-in-out infinite;
+}
+.journey-copy{z-index:1}
+.journey-shade{z-index:0}
+@keyframes journeyLightSweep{
+  0%,35%{background-position:150% 0}
+  75%,100%{background-position:-80% 0}
+}
+@media(prefers-reduced-motion:reduce){
+ .journey-photo.active{animation:none;transform:scale(1)}
+ .journey-sticky:after{animation:none}
+}
+
 /* Scroll-driven pickle making story */
 .making-journey{height:320vh;position:relative;background:#100807}
 .journey-sticky{height:100vh;min-height:600px;position:sticky;top:0;overflow:hidden;isolation:isolate}
