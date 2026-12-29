@@ -79,9 +79,44 @@
 @media(max-width:760px){.hero{animation-duration:32s}.product:hover .foodart{background-size:cover!important}.section{padding-top:58px;padding-bottom:58px}.smart-fab{animation:none}}
 @media(prefers-reduced-motion:reduce){.hero{animation:none;background-size:cover}.smart-fab{animation:none}.product .foodart{transition:none}}
 
+
+/* Scroll-driven pickle making story */
+.making-journey{height:320vh;position:relative;background:#100807}
+.journey-sticky{height:100vh;min-height:600px;position:sticky;top:0;overflow:hidden;isolation:isolate}
+.journey-photo{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.08);transition:opacity .8s ease,transform 5s ease}
+.journey-photo.photo-one{background-image:url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2000&q=85')}
+.journey-photo.photo-two{background-image:url('https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=2000&q=85')}
+.journey-photo.photo-three{background-image:url('https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=2000&q=85')}
+.journey-photo.photo-four{background-image:url('https://images.unsplash.com/photo-1472476443507-c7a5948772fc?auto=format&fit=crop&w=2000&q=85')}
+.journey-photo.active{opacity:1;transform:scale(1)}
+.journey-shade{position:absolute;inset:0;background:linear-gradient(90deg,#100807ed 0%,#100807b8 48%,#10080730 100%),linear-gradient(0deg,#10080788,transparent 55%)}
+.journey-copy{position:absolute;left:max(7vw,24px);top:50%;transform:translateY(-50%);max-width:540px;padding:24px}
+.journey-copy h2{font:800 clamp(42px,7vw,78px)/1.02 'Playfair Display';margin:18px 0;color:#fff}
+.journey-copy>p:not(.journey-count){font-size:clamp(15px,2vw,18px);line-height:1.8;color:#eadbd0;max-width:430px}
+.journey-count{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:700}
+.journey-dots{display:flex;gap:8px;margin:28px 0}.journey-dots i{width:26px;height:3px;background:#ffffff55;transition:.3s}.journey-dots i.active{width:52px;background:var(--gold)}
+.journey-caption{position:absolute;right:26px;bottom:28px;color:#fff9;font-size:10px;letter-spacing:3px}
+@media(max-width:760px){.making-journey{height:280vh}.journey-sticky{min-height:540px}.journey-copy{left:10px;right:10px;padding:18px}.journey-shade{background:linear-gradient(90deg,#100807d9,#10080788),linear-gradient(0deg,#10080799,transparent)}.journey-copy h2{font-size:clamp(40px,12vw,62px)}.journey-photo{background-position:58% center}.journey-caption{right:16px;bottom:16px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.journey-photo{transition:none;transform:none}}
+
 </style></head><body>
 <div id="scrollProgress"></div><header class="top"><nav class="nav"><a class="brand" href="#">MR <span>PICKLES</span></a><div class="links"><a href="#products">Products</a><a href="#story">Our Story</a><a href="#contact">Contact</a><button class="cartbtn" id="openCart">Cart <b id="cartCount">0</b></button></div><button class="cartbtn" id="openCartM">Cart <b id="cartCountM">0</b></button></nav></header>
 <main><section class="hero"><div><div class="eyebrow">Authentic • Homemade • Hyderabad</div><h1>Tradition in<br><em>Every Jar.</em></h1><p>Bold flavours, honest ingredients and the comfort of homemade pickles — lovingly prepared and delivered from our kitchen to your home.</p><a class="btn" href="#products">Explore Pickles</a><a class="btn alt" href="https://wa.me/919542366121">WhatsApp Us</a></div></section>
+<section class="making-journey" id="making">
+  <div class="journey-sticky">
+    <div class="journey-photo photo-one"></div><div class="journey-photo photo-two"></div><div class="journey-photo photo-three"></div><div class="journey-photo photo-four"></div>
+    <div class="journey-shade"></div>
+    <div class="journey-copy">
+      <div class="eyebrow">A little love in every layer</div>
+      <p class="journey-count" id="journeyCount">01 / 04</p>
+      <h2 id="journeyTitle">Fresh ingredients.</h2>
+      <p id="journeyText">It starts with carefully selected mangoes, chillies and fresh ingredients.</p>
+      <div class="journey-dots"><i class="active"></i><i></i><i></i><i></i></div>
+      <a class="btn" href="#products">Taste the tradition</a>
+    </div>
+    <div class="journey-caption">THE MR PICKLES MAKING JOURNEY</div>
+  </div>
+</section>
 <section class="section" id="products"><div class="sectionhead reveal"><div class="eyebrow">The collection</div><h2>Find Your Favourite</h2><p>Handcrafted flavour for every meal.</p></div><div class="searchbar"><input id="productSearch" type="search" placeholder="Search mango, chicken, gongura..." aria-label="Search pickles"></div><div class="tabs"><button class="tab active" data-cat="all">All Pickles</button><button class="tab" data-cat="veg-pickles">Veg</button><button class="tab" data-cat="non-veg-pickles">Non-Veg</button></div><div class="grid" id="productsGrid"><p>Loading our pickle collection…</p></div></section>
 <section class="about" id="story"><div class="aboutin"><div class="reveal"><div class="eyebrow">Our promise</div><h2>From Our Kitchen to Your Home.</h2><p>MR PICKLES celebrates the familiar taste of homemade pickles. Each jar is made to bring a little extra joy to everyday meals, with the bold flavours our families love.</p><a class="btn" href="#products">Shop the collection</a></div><div class="stamp">MADE WITH<br>LOVE & TRADITION</div></div></section>
 <section class="section" id="contact"><div class="sectionhead"><div class="eyebrow">We are here for you</div><h2>Get in Touch</h2></div><div class="contact"><div class="contactbox"><h3>MR PICKLES Hyderabad</h3><p>Homemade Veg & Non-Veg Pickles<br>Anandbagh, Malkajgiri, Hyderabad</p><p>Call / WhatsApp: <a href="https://wa.me/919542366121">9542366121</a><br>Instagram: <a href="https://instagram.com/mr_pickles2112">@mr_pickles2112</a></p><p class="notice">FSSAI: 23626033003287</p></div><div class="contactbox"><h3>Have a question?</h3><p>Message us on WhatsApp for product details, availability and delivery information.</p><a class="btn" href="https://wa.me/919542366121?text=Hi%20MR%20PICKLES%2C%20I%20would%20like%20to%20know%20more.">Chat on WhatsApp</a></div></div></section></main>
@@ -111,6 +146,29 @@ document.querySelector('#smartFab').onclick=()=>{const panel=document.querySelec
 document.querySelectorAll('[data-assist]').forEach(b=>b.onclick=()=>{activeCat=b.dataset.assist;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.cat===activeCat));searchBox.value='';renderProducts();document.querySelector('#assistReply').textContent=activeCat==='all'?'Showing the complete pickle collection.':activeCat==='veg-pickles'?'Showing vegetarian pickle flavours.':'Showing chicken, mutton, seafood and other non-veg flavours.';document.querySelector('#products').scrollIntoView({behavior:'smooth'})});
 document.querySelector('#assistWhatsApp').onclick=()=>window.open('https://wa.me/919542366121?text='+encodeURIComponent('Hi MR PICKLES, please help me choose a pickle.'),'_blank');
 window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-window.innerHeight;document.querySelector('#scrollProgress').style.width=(max>0?window.scrollY/max*100:0)+'%'},{passive:true});
+
+
+/* Scroll stages: ingredients -> spice mix -> pickle coating -> jar ready */
+(function(){
+ const section=document.querySelector('#making');if(!section)return;
+ const photos=[...section.querySelectorAll('.journey-photo')],dots=[...section.querySelectorAll('.journey-dots i')];
+ const title=document.querySelector('#journeyTitle'),copy=document.querySelector('#journeyText'),count=document.querySelector('#journeyCount');
+ const stages=[
+  ['Fresh ingredients.','It starts with carefully selected mangoes, chillies and fresh ingredients.'],
+  ['The spice blend.','Traditional spices come together to build that unmistakable homemade aroma.'],
+  ['Mixed with care.','Every ingredient is gently coated and mixed for bold, balanced flavour.'],
+  ['Sealed with love.','The finished pickle is packed into a jar, ready to reach your home.']
+ ];
+ let active=-1, ticking=false;
+ function update(){
+  const rect=section.getBoundingClientRect(),travel=section.offsetHeight-innerHeight;
+  const progress=Math.max(0,Math.min(1,-rect.top/Math.max(1,travel)));
+  const index=Math.min(3,Math.floor(progress*4));
+  if(index!==active){active=index;photos.forEach((el,i)=>el.classList.toggle('active',i===index));dots.forEach((el,i)=>el.classList.toggle('active',i===index));title.textContent=stages[index][0];copy.textContent=stages[index][1];count.textContent='0'+(index+1)+' / 04'}
+  ticking=false;
+ }
+ window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true}},{passive:true});update();
+})();
 
 document.querySelector('#year').textContent=new Date().getFullYear();loadProducts();observe();
 
