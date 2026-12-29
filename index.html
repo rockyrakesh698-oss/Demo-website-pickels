@@ -46,6 +46,39 @@
 .searchbar input{flex:1;min-width:0;background:#241412;border:1px solid #735047;color:#fff;border-radius:30px;padding:13px 18px;font:inherit}
 @media(max-width:760px){.hero{background-position:58% center}.foodart{height:145px}.smart-fab{right:12px;bottom:12px}}
 
+
+/* Cinematic 2D motion pass — lightweight and mobile-friendly */
+.hero{isolation:isolate;background-size:cover;animation:heroKenBurns 24s ease-in-out infinite alternate}
+.hero:before{z-index:-1;pointer-events:none;filter:blur(.2px)}
+.hero:after{pointer-events:none}
+.hero>div{max-width:820px}
+.hero .eyebrow{display:inline-block;padding:9px 15px;border:1px solid #d9ae6855;border-radius:30px;background:#160b0b66;backdrop-filter:blur(8px)}
+.hero h1{text-shadow:0 8px 36px #0009}
+.hero .btn{box-shadow:0 8px 24px #0004}
+.product{position:relative;overflow:hidden;will-change:transform}
+.product .foodart{background-size:100% auto!important;transition:background-size .8s cubic-bezier(.2,.7,.2,1),filter .5s ease;filter:saturate(.92)}
+.product:hover .foodart{background-size:112% auto!important;filter:saturate(1.12)}
+.product:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(135deg,#ffffff0c,transparent 42%);opacity:.4;transition:opacity .35s}
+.product:hover:after{opacity:1}
+.product .pbody{position:relative;z-index:1}
+.section{position:relative}
+.sectionhead h2{letter-spacing:-.7px}
+.sectionhead .eyebrow{display:inline-flex;align-items:center;gap:10px}
+.sectionhead .eyebrow:before,.sectionhead .eyebrow:after{content:"";height:1px;width:24px;background:var(--gold);opacity:.7}
+.tabs{flex-wrap:wrap}
+.tab{min-height:44px}
+.about{position:relative;overflow:hidden}
+.about:before{content:"";position:absolute;width:340px;height:340px;border:1px solid #b8894f44;border-radius:50%;right:-110px;top:-150px;pointer-events:none}
+.stamp{box-shadow:8px 10px 0 #9e302611}
+.contactbox{transition:transform .3s ease,border-color .3s ease}
+.contactbox:hover{transform:translateY(-5px);border-color:#d9ae6866}
+.smart-fab{animation:assistantPulse 3.6s ease-in-out infinite}
+#scrollProgress{box-shadow:0 0 12px #d9ae68aa}
+@keyframes heroKenBurns{0%{background-size:100% auto}100%{background-size:108% auto}}
+@keyframes assistantPulse{0%,100%{box-shadow:0 10px 30px #0008,0 0 0 0 #d9ae6800}50%{box-shadow:0 10px 30px #0008,0 0 0 7px #d9ae6822}}
+@media(max-width:760px){.hero{animation-duration:32s}.product:hover .foodart{background-size:cover!important}.section{padding-top:58px;padding-bottom:58px}.smart-fab{animation:none}}
+@media(prefers-reduced-motion:reduce){.hero{animation:none;background-size:cover}.smart-fab{animation:none}.product .foodart{transition:none}}
+
 </style></head><body>
 <div id="scrollProgress"></div><header class="top"><nav class="nav"><a class="brand" href="#">MR <span>PICKLES</span></a><div class="links"><a href="#products">Products</a><a href="#story">Our Story</a><a href="#contact">Contact</a><button class="cartbtn" id="openCart">Cart <b id="cartCount">0</b></button></div><button class="cartbtn" id="openCartM">Cart <b id="cartCountM">0</b></button></nav></header>
 <main><section class="hero"><div><div class="eyebrow">Authentic • Homemade • Hyderabad</div><h1>Tradition in<br><em>Every Jar.</em></h1><p>Bold flavours, honest ingredients and the comfort of homemade pickles — lovingly prepared and delivered from our kitchen to your home.</p><a class="btn" href="#products">Explore Pickles</a><a class="btn alt" href="https://wa.me/919542366121">WhatsApp Us</a></div></section>
@@ -80,4 +113,23 @@ document.querySelector('#assistWhatsApp').onclick=()=>window.open('https://wa.me
 window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-window.innerHeight;document.querySelector('#scrollProgress').style.width=(max>0?window.scrollY/max*100:0)+'%'},{passive:true});
 
 document.querySelector('#year').textContent=new Date().getFullYear();loadProducts();observe();
+
+/* Smooth entrance and staggered scroll reveals */
+(function(){
+ const revealTargets=document.querySelectorAll('.sectionhead,.product,.aboutin>div,.contactbox');
+ if(!('IntersectionObserver' in window)){revealTargets.forEach(el=>el.classList.add('in'));return}
+ const revealIO=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    const siblings=[...entry.target.parentElement.children].filter(el=>el.matches('.product,.contactbox'));
+    const index=siblings.indexOf(entry.target);
+    entry.target.style.transitionDelay=(index>0?Math.min(index*65,260):0)+'ms';
+    entry.target.classList.add('in');
+    revealIO.unobserve(entry.target);
+   }
+  });
+ },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+ revealTargets.forEach(el=>{el.classList.add('reveal');revealIO.observe(el)});
+})();
+
 </script></body></html>
